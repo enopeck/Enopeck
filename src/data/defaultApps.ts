@@ -7,7 +7,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'Appcenter Chainway',
     version: '2.7.6',
     size: '13.8 MB',
-    apkUrl: './apks/looma-notes-AppCenter-2.7.6---1-.apk',
+    apkUrl: `./apks/${encodeURIComponent('AppCenter(2.7.6)(1).apk')}`,
   },
   {
     id: 'clipdock',
@@ -15,7 +15,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'CHAINWAY CFS Live 64',
     version: '1.0',
     size: '11.7 MB',
-    apkUrl: './apks/clipdock-CHAINWAY-CFS-Live-64-v1--1-.apk',
+    apkUrl: `./apks/${encodeURIComponent('CHAINWAY CFS-Live-64-v1(1).apk')}`,
   },
   {
     id: 'pixelpress',
@@ -23,7 +23,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'CHAINWAY ENOS Live',
     version: '8.0',
     size: '11.0 MB',
-    apkUrl: './apks/pixelpress-CHAINWAY-ENOS-Live-v8.0--2-.apk',
+    apkUrl: `./apks/${encodeURIComponent('CHAINWAY ENOS-Live-v8.0(1).apk')}`,
   },
   {
     id: 'pulsebeat',
@@ -31,7 +31,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'Enos Nation',
     version: '1.0',
     size: '16.1 MB',
-    apkUrl: './apks/pulsebeat-Enos_Nation_v1--1-.apk',
+    apkUrl: `./apks/${encodeURIComponent('Enos_Nation_v1(1).apk')}`,
   },
   {
     id: 'quickdrop',
@@ -39,7 +39,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'SEUIC CFS',
     version: '1.0',
     size: '12.6 MB',
-    apkUrl: './apks/quickdrop-SEUIC-CFS--1-.apk',
+    apkUrl: `./apks/${encodeURIComponent('SEUIC CFS(1).apk')}`,
   },
   {
     id: 'finledger',
@@ -47,7 +47,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'SEUIC ENOS Live',
     version: '1.0',
     size: '22.9 MB',
-    apkUrl: './apks/finledger-SEUIC-ENOS-Live_v1--1-.apk',
+    apkUrl: `./apks/${encodeURIComponent('SEUIC ENOS-Live_v1(1).apk')}`,
   },
   {
     id: 'enopeck-app-07',
@@ -55,6 +55,6 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'UHFReaderDemo',
     version: '1.0',
     size: '7.3 MB',
-    apkUrl: './apks/enopeck-app-07-UHFReaderDemo_241210.apk',
+    apkUrl: `./apks/${encodeURIComponent('UHFReaderDemo_241210.apk')}`,
   },
 ];

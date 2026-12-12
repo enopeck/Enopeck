@@ -86,8 +86,12 @@ function syncOverridesWithApksDir(): OverridesMap {
 
     for (const slotId of KNOWN_SLOTS) {
       const prefix = `${slotId}-`;
-      const matchedFile = files.find((f) => f.startsWith(prefix));
       const current = overrides[slotId] || {};
+      const existingExact =
+        current.apkFileName && files.includes(current.apkFileName)
+          ? current.apkFileName
+          : undefined;
+      const matchedFile = existingExact || files.find((f) => f.startsWith(prefix));
 
       if (matchedFile) {
         const fullPath = path.join(APKS_DIR, matchedFile);

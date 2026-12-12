@@ -1,55 +1,55 @@
 {
   "looma-notes": {
-    "apkUrl": "/apks/looma-notes-AppCenter-2.7.6---1-.apk",
-    "apkFileName": "looma-notes-AppCenter-2.7.6---1-.apk",
+    "apkUrl": "/apks/AppCenter(2.7.6)(1).apk",
+    "apkFileName": "AppCenter(2.7.6)(1).apk",
     "apkSize": "13.8 MB",
     "apkSha256": "7fd675396a0e21f0d6a87541958dd673dc71d2f9328fb36f0e747444ef7969bd",
     "name": "Appcenter Chainway",
     "version": "2.7.6"
   },
   "clipdock": {
-    "apkUrl": "/apks/clipdock-CHAINWAY-CFS-Live-64-v1--1-.apk",
-    "apkFileName": "clipdock-CHAINWAY-CFS-Live-64-v1--1-.apk",
+    "apkUrl": "/apks/CHAINWAY%20CFS-Live-64-v1(1).apk",
+    "apkFileName": "CHAINWAY CFS-Live-64-v1(1).apk",
     "apkSize": "11.7 MB",
     "apkSha256": "b17b2e1d78b2ce6f19c5c265ec551ee0a28c054a983acc4f1bb993a5e08bb405",
     "name": "CHAINWAY CFS Live 64",
     "version": "1.0"
   },
   "pixelpress": {
-    "apkUrl": "/apks/pixelpress-CHAINWAY-ENOS-Live-v8.0--2-.apk",
-    "apkFileName": "pixelpress-CHAINWAY-ENOS-Live-v8.0--2-.apk",
+    "apkUrl": "/apks/CHAINWAY%20ENOS-Live-v8.0(1).apk",
+    "apkFileName": "CHAINWAY ENOS-Live-v8.0(1).apk",
     "apkSize": "11.0 MB",
     "apkSha256": "6005c6983b390dfc41c826a58004e793f9e9635d354dc30633d68bcfdac487a8",
     "name": "CHAINWAY ENOS Live",
     "version": "8.0"
   },
   "pulsebeat": {
-    "apkUrl": "/apks/pulsebeat-Enos_Nation_v1--1-.apk",
-    "apkFileName": "pulsebeat-Enos_Nation_v1--1-.apk",
+    "apkUrl": "/apks/Enos_Nation_v1(1).apk",
+    "apkFileName": "Enos_Nation_v1(1).apk",
     "apkSize": "16.1 MB",
     "apkSha256": "dd88fb1877464e006e7230c81638ef2c5b1b7f6918e0933dba7a8b20580db85a",
     "name": "Enos Nation",
     "version": "1.0"
   },
   "quickdrop": {
-    "apkUrl": "/apks/quickdrop-SEUIC-CFS--1-.apk",
-    "apkFileName": "quickdrop-SEUIC-CFS--1-.apk",
+    "apkUrl": "/apks/SEUIC%20CFS(1).apk",
+    "apkFileName": "SEUIC CFS(1).apk",
     "apkSize": "12.6 MB",
     "apkSha256": "cefeade4125a900e3d0d58ea31fb178414d52937cd21de19f7a09a22bcb5a071",
     "name": "SEUIC CFS",
     "version": "1.0"
   },
   "finledger": {
-    "apkUrl": "/apks/finledger-SEUIC-ENOS-Live_v1--1-.apk",
-    "apkFileName": "finledger-SEUIC-ENOS-Live_v1--1-.apk",
+    "apkUrl": "/apks/SEUIC%20ENOS-Live_v1(1).apk",
+    "apkFileName": "SEUIC ENOS-Live_v1(1).apk",
     "apkSize": "22.9 MB",
     "apkSha256": "23b5c7ca8475d1b6c85b06e99e6d5719bed1b6daed9f6d2924b62c0e91545105",
     "name": "SEUIC ENOS Live",
     "version": "1.0"
   },
   "enopeck-app-07": {
-    "apkUrl": "/apks/enopeck-app-07-UHFReaderDemo_241210.apk",
-    "apkFileName": "enopeck-app-07-UHFReaderDemo_241210.apk",
+    "apkUrl": "/apks/UHFReaderDemo_241210.apk",
+    "apkFileName": "UHFReaderDemo_241210.apk",
     "apkSize": "7.3 MB",
     "name": "UHFReaderDemo",
     "version": "1.0"

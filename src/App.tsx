@@ -60,7 +60,14 @@ function getCleanFileName(url: string, appId: string, fallbackName: string): str
 
 async function checkStaticApkAvailable(url: string): Promise<boolean> {
   try {
-    const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    let res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    if (res.status === 405) {
+      res = await fetch(url, {
+        method: 'GET',
+        headers: { Range: 'bytes=0-0' },
+        cache: 'no-store',
+      });
+    }
     if (!res.ok) return false;
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     return !ct.includes('text/html') && !ct.includes('application/json');
