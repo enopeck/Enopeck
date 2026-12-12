@@ -1,0 +1,60 @@
+import { AppItem } from '../types/app';
+
+export const DEFAULT_APPS: AppItem[] = [
+  {
+    id: 'looma-notes',
+    order: '01',
+    name: 'Appcenter Chainway',
+    version: '2.7.6',
+    size: '13.8 MB',
+    apkUrl: './apks/looma-notes-AppCenter-2.7.6--1-.apk',
+  },
+  {
+    id: 'clipdock',
+    order: '02',
+    name: 'CHAINWAY CFS Live 64',
+    version: '1.0',
+    size: '11.7 MB',
+    apkUrl: './apks/clipdock-CHAINWAY-CFS-Live-64-v1-1-.apk',
+  },
+  {
+    id: 'pixelpress',
+    order: '03',
+    name: 'CHAINWAY ENOS Live',
+    version: '8.0',
+    size: '11.0 MB',
+    apkUrl: './apks/pixelpress-CHAINWAY-ENOS-Live-v8.0-1-.apk',
+  },
+  {
+    id: 'pulsebeat',
+    order: '04',
+    name: 'Enos Nation',
+    version: '1.0',
+    size: '16.1 MB',
+    apkUrl: './apks/pulsebeat-Enos_Nation_v1-1-.apk',
+  },
+  {
+    id: 'quickdrop',
+    order: '05',
+    name: 'SEUIC CFS',
+    version: '1.0',
+    size: '12.6 MB',
+    apkUrl: './apks/quickdrop-SEUIC-CFS-1-.apk',
+  },
+  {
+    id: 'finledger',
+    order: '06',
+    name: 'SEUIC ENOS Live',
+    version: '1.0',
+    size: '22.9 MB',
+    apkUrl: './apks/finledger-SEUIC-ENOS-Live_v1-1-.apk',
+  },
+  {
+    id: 'enopeck-app-07',
+    order: '07',
+    name: 'UHFReaderDemo',
+    version: '1.0',
+    size: '7.3 MB',
+    apkUrl: './apks/enopeck-app-07-UHFReaderDemo_241210.apk',
+  },
+];

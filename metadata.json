@@ -1,0 +1,8 @@
+{
+  "name": "Remix Arka Apps",
+  "description": "Direct download portal for all 6 Arka Studio desktop and mobile applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
