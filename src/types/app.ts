@@ -5,6 +5,7 @@ export interface AppItem {
   version: string;
   size: string;
   apkUrl: string;
+  available?: boolean;
 }
 
 export interface DownloadToast {
@@ -12,4 +13,6 @@ export interface DownloadToast {
   appName: string;
   fileName: string;
   size: string;
+  isError?: boolean;
+  message?: string;
 }

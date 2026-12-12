@@ -1,6 +1,9 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { Transform } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
@@ -34,6 +37,7 @@ interface AppOverride {
   apkFileName?: string;
   apkSize?: string;
   apkSha256?: string;
+  available?: boolean;
 }
 
 type OverridesMap = Record<string, AppOverride>;
@@ -62,39 +66,70 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function sanitizeFileName(rawName: string, appId: string): string {
+  const base = path.basename(rawName || `${appId}.apk`);
+  const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, '-');
+  const ensured = cleaned.toLowerCase().endsWith('.apk')
+    ? cleaned
+    : `${cleaned}.apk`;
+  return `${appId}-${ensured}`;
+}
+
 function syncOverridesWithApksDir(): OverridesMap {
   const overrides = readOverrides();
   let changed = false;
 
   try {
-    const files = fs.readdirSync(APKS_DIR).filter((f) => f.toLowerCase().endsWith('.apk'));
+    const files = fs
+      .readdirSync(APKS_DIR)
+      .filter((f) => f.toLowerCase().endsWith('.apk'));
+
     for (const slotId of KNOWN_SLOTS) {
       const prefix = `${slotId}-`;
       const matchedFile = files.find((f) => f.startsWith(prefix));
+      const current = overrides[slotId] || {};
+
       if (matchedFile) {
-        const current = overrides[slotId] || {};
         const fullPath = path.join(APKS_DIR, matchedFile);
         const stat = fs.statSync(fullPath);
         const expectedUrl = `/apks/${encodeURIComponent(matchedFile)}`;
-        if (current.apkFileName !== matchedFile || current.apkUrl !== expectedUrl) {
+        const actualSize = formatFileSize(stat.size);
+
+        if (
+          current.apkFileName !== matchedFile ||
+          current.apkUrl !== expectedUrl ||
+          current.apkSize !== actualSize
+        ) {
           overrides[slotId] = {
             ...current,
             apkUrl: expectedUrl,
             apkFileName: matchedFile,
-            apkSize: formatFileSize(stat.size),
+            apkSize: actualSize,
           };
           changed = true;
         }
       }
     }
+
     if (changed) {
       writeOverrides(overrides);
     }
-  } catch {
-    // Ignore scan errors
-  }
 
-  return overrides;
+    const withAvailability: OverridesMap = {};
+    for (const slotId of KNOWN_SLOTS) {
+      const entry = overrides[slotId] || {};
+      const fileOnDisk = entry.apkFileName
+        ? fs.existsSync(path.resolve(APKS_DIR, path.basename(entry.apkFileName)))
+        : false;
+      withAvailability[slotId] = {
+        ...entry,
+        available: fileOnDisk,
+      };
+    }
+    return withAvailability;
+  } catch {
+    return overrides;
+  }
 }
 
 async function startServer() {
@@ -123,7 +158,114 @@ async function startServer() {
   });
 
   app.get('/api/apps-meta', (_req, res) => {
-    res.json(syncOverridesWithApksDir());
+    res.json({
+      serverWritable: true,
+      apps: syncOverridesWithApksDir(),
+    });
+  });
+
+  app.post('/api/upload-apk/:id', async (req, res) => {
+    req.setTimeout(0);
+    res.setTimeout(0);
+
+    const appId = String(req.params.id || '').replace(/[^a-z0-9-]/gi, '');
+    if (!appId || !KNOWN_SLOTS.includes(appId)) {
+      res.status(400).json({ error: 'Invalid app id' });
+      return;
+    }
+
+    const rawHeaderName = req.header('x-file-name') || `${appId}.apk`;
+    const decodedName = decodeURIComponent(rawHeaderName);
+    if (!decodedName.toLowerCase().endsWith('.apk')) {
+      res.status(400).json({ error: 'Only .apk files are supported' });
+      return;
+    }
+
+    const targetFileName = sanitizeFileName(decodedName, appId);
+    const targetPath = path.resolve(APKS_DIR, targetFileName);
+    if (!targetPath.startsWith(APKS_DIR)) {
+      res.status(400).json({ error: 'Invalid filename' });
+      return;
+    }
+
+    const overrides = readOverrides();
+    const prevFileName = overrides[appId]?.apkFileName;
+    if (prevFileName && prevFileName !== targetFileName) {
+      const prevPath = path.resolve(APKS_DIR, path.basename(prevFileName));
+      if (prevPath.startsWith(APKS_DIR) && fs.existsSync(prevPath)) {
+        try {
+          fs.unlinkSync(prevPath);
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+    }
+
+    const hash = crypto.createHash('sha256');
+    let totalBytes = 0;
+    const MAX_BYTES = 300 * 1024 * 1024;
+
+    const meterAndHash = new Transform({
+      transform(chunk: Buffer, _encoding, callback) {
+        totalBytes += chunk.length;
+        if (totalBytes > MAX_BYTES) {
+          callback(new Error('LIMIT_EXCEEDED'));
+          return;
+        }
+        hash.update(chunk);
+        callback(null, chunk);
+      },
+    });
+
+    const writeStream = fs.createWriteStream(targetPath);
+
+    try {
+      await pipeline(req, meterAndHash, writeStream);
+    } catch (err) {
+      if (fs.existsSync(targetPath)) {
+        try {
+          fs.unlinkSync(targetPath);
+        } catch {
+          // Ignore
+        }
+      }
+      if (err instanceof Error && err.message === 'LIMIT_EXCEEDED') {
+        res.status(413).json({ error: 'APK exceeds 300 MB limit' });
+      } else {
+        res.status(500).json({ error: 'Failed to save APK file' });
+      }
+      return;
+    }
+
+    if (totalBytes === 0) {
+      if (fs.existsSync(targetPath)) fs.unlinkSync(targetPath);
+      res.status(400).json({ error: 'Empty APK file received' });
+      return;
+    }
+
+    const sha256 = hash.digest('hex');
+    const apkSize = formatFileSize(totalBytes);
+    const apkUrl = `/apks/${encodeURIComponent(targetFileName)}`;
+
+    const updatedOverrides = readOverrides();
+    updatedOverrides[appId] = {
+      ...(updatedOverrides[appId] || {}),
+      apkUrl,
+      apkFileName: targetFileName,
+      apkSize,
+      apkSha256: sha256,
+    };
+    writeOverrides(updatedOverrides);
+
+    res.json({
+      ok: true,
+      id: appId,
+      apkUrl,
+      apkFileName: targetFileName,
+      apkSize,
+      apkSha256: sha256,
+      available: true,
+    });
   });
 
   if (process.env.NODE_ENV !== 'production') {
