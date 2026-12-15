@@ -77,7 +77,7 @@
         if (!Object.fromEntries) {
           Object.fromEntries = function (entries) {
             var res = {};
-            if (entries && typeof entries[Symbol.iterator] === 'function') {
+            if (entries && typeof Symbol === 'function' && typeof entries[Symbol.iterator] === 'function') {
               var iter = entries[Symbol.iterator]();
               var step;
               while (!(step = iter.next()).done) {
@@ -111,7 +111,7 @@
         }
         if (!Array.prototype.at) {
           Array.prototype.at = function (n) {
-            var k = Math.trunc(n) || 0;
+            var k = Math.trunc ? Math.trunc(n) || 0 : parseInt(n, 10) || 0;
             if (k < 0) k += this.length;
             if (k < 0 || k >= this.length) return undefined;
             return this[k];
@@ -135,7 +135,113 @@
     />
   </head>
   <body class="bg-[#F8FAFC] text-[#0F172A] antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <div class="legacy-wrap">
+        <div class="legacy-main">
+          <div class="legacy-title-box">
+            <h1 class="legacy-title">Enopeck APK</h1>
+          </div>
+          <div class="legacy-card">
+            <div class="legacy-head">
+              <h2 class="legacy-head-title">Quick Download Launcher</h2>
+              <span class="legacy-head-count">7 Android APKs</span>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">01</span><span class="legacy-name">Appcenter Chainway</span><span class="legacy-ver">v2.7.6</span></div>
+                <p class="legacy-meta">AppCenter(2.7.6)(1).apk · 13.8 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/AppCenter(2.7.6)(1).apk" download="AppCenter(2.7.6)(1).apk" data-app="Appcenter Chainway" data-file="AppCenter(2.7.6)(1).apk" data-size="13.8 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">02</span><span class="legacy-name">CHAINWAY CFS Live 64</span><span class="legacy-ver">v1.0</span></div>
+                <p class="legacy-meta">CHAINWAY CFS-Live-64-v1(1).apk · 11.7 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/CHAINWAY%20CFS-Live-64-v1(1).apk" download="CHAINWAY CFS-Live-64-v1(1).apk" data-app="CHAINWAY CFS Live 64" data-file="CHAINWAY CFS-Live-64-v1(1).apk" data-size="11.7 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">03</span><span class="legacy-name">CHAINWAY ENOS Live</span><span class="legacy-ver">v8.0</span></div>
+                <p class="legacy-meta">CHAINWAY ENOS-Live-v8.0(1).apk · 11.0 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/CHAINWAY%20ENOS-Live-v8.0(1).apk" download="CHAINWAY ENOS-Live-v8.0(1).apk" data-app="CHAINWAY ENOS Live" data-file="CHAINWAY ENOS-Live-v8.0(1).apk" data-size="11.0 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">04</span><span class="legacy-name">Enos Nation</span><span class="legacy-ver">v1.0</span></div>
+                <p class="legacy-meta">Enos_Nation_v1(1).apk · 16.1 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/Enos_Nation_v1(1).apk" download="Enos_Nation_v1(1).apk" data-app="Enos Nation" data-file="Enos_Nation_v1(1).apk" data-size="16.1 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">05</span><span class="legacy-name">SEUIC CFS</span><span class="legacy-ver">v1.0</span></div>
+                <p class="legacy-meta">SEUIC CFS(1).apk · 12.6 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/SEUIC%20CFS(1).apk" download="SEUIC CFS(1).apk" data-app="SEUIC CFS" data-file="SEUIC CFS(1).apk" data-size="12.6 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row">
+              <div class="legacy-info">
+                <div><span class="legacy-order">06</span><span class="legacy-name">SEUIC ENOS Live</span><span class="legacy-ver">v1.0</span></div>
+                <p class="legacy-meta">SEUIC ENOS-Live_v1(1).apk · 22.9 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/SEUIC%20ENOS-Live_v1(1).apk" download="SEUIC ENOS-Live_v1(1).apk" data-app="SEUIC ENOS Live" data-file="SEUIC ENOS-Live_v1(1).apk" data-size="22.9 MB">App Download</a>
+              </div>
+            </div>
+            <div class="legacy-row legacy-row-last">
+              <div class="legacy-info">
+                <div><span class="legacy-order">07</span><span class="legacy-name">UHFReaderDemo</span><span class="legacy-ver">v1.0</span></div>
+                <p class="legacy-meta">UHFReaderDemo_241210.apk · 7.3 MB</p>
+              </div>
+              <div class="legacy-action">
+                <a class="legacy-btn" href="./apks/UHFReaderDemo_241210.apk" download="UHFReaderDemo_241210.apk" data-app="UHFReaderDemo" data-file="UHFReaderDemo_241210.apk" data-size="7.3 MB">App Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="legacy-toast" class="legacy-toast">
+          <p id="legacy-toast-title" class="legacy-toast-title"></p>
+          <p id="legacy-toast-sub" class="legacy-toast-sub"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        if (!root) return;
+        root.onclick = function (e) {
+          if (window.__ENOPECK_REACT_MOUNTED__) return;
+          var evt = e || window.event;
+          var target = evt.target || evt.srcElement;
+          while (target && target !== root) {
+            if (target.className && target.className.indexOf('legacy-btn') !== -1) {
+              var toast = document.getElementById('legacy-toast');
+              var titleEl = document.getElementById('legacy-toast-title');
+              var subEl = document.getElementById('legacy-toast-sub');
+              if (toast && titleEl && subEl) {
+                titleEl.innerText = 'Downloading ' + (target.getAttribute('data-app') || 'APK');
+                subEl.innerText = (target.getAttribute('data-file') || '') + ' · ' + (target.getAttribute('data-size') || '');
+                toast.className = 'legacy-toast legacy-toast-show';
+              }
+              return;
+            }
+            target = target.parentNode;
+          }
+        };
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

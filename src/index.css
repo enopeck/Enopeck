@@ -8,13 +8,216 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans);
+    font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
     color: #0F172A;
     background-color: #F8FAFC;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+    font-family: "Outfit", Arial, Helvetica, sans-serif;
+  }
+}
+
+/* Legacy CSS2.1/Android 3.x-9 fallback styles (no var(), no calc(), no oklch(), no flex required) */
+body {
+  margin: 0;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+}
+
+.legacy-wrap {
+  padding: 24px 14px;
+  background-color: #F8FAFC;
+  min-height: 100%;
+}
+
+.legacy-main {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.legacy-title-box {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.legacy-title {
+  margin: 0;
+  font-family: "Outfit", Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.legacy-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.legacy-head {
+  display: table;
+  width: 100%;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 12px;
+}
+
+.legacy-head-title {
+  display: table-cell;
+  margin: 0;
+  font-family: "Outfit", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+  vertical-align: middle;
+}
+
+.legacy-head-count {
+  display: table-cell;
+  text-align: right;
+  font-size: 12px;
+  color: #64748B;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.legacy-row {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.legacy-row-last {
+  border-bottom: 0;
+}
+
+.legacy-info {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.legacy-order {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #94A3B8;
+  margin-right: 8px;
+}
+
+.legacy-name {
+  font-family: "Outfit", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-right: 8px;
+}
+
+.legacy-ver {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.legacy-meta {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #64748B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legacy-btn {
+  display: block;
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  background-color: #059669;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.legacy-btn:hover,
+.legacy-btn:active {
+  background-color: #047857;
+}
+
+.legacy-toast {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 380px;
+  margin-left: auto;
+  z-index: 50;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.legacy-toast-show {
+  display: block;
+}
+
+.legacy-toast-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.legacy-toast-sub {
+  margin: 2px 0 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #475569;
+}
+
+@media (min-width: 640px) {
+  .legacy-wrap {
+    padding: 40px 24px;
+  }
+  .legacy-title {
+    font-size: 48px;
+  }
+  .legacy-card {
+    padding: 24px;
+  }
+  .legacy-head-title {
+    font-size: 16px;
+  }
+  .legacy-row {
+    display: table;
+    width: 100%;
+  }
+  .legacy-info {
+    display: table-cell;
+    vertical-align: middle;
+    margin-bottom: 0;
+    padding-right: 16px;
+  }
+  .legacy-action {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    width: 1%;
+    white-space: nowrap;
+  }
+  .legacy-btn {
+    display: inline-block;
+    width: auto;
+    padding: 9px 16px;
   }
 }
 
